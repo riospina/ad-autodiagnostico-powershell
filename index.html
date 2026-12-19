@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infraestructura &amp; Sistemas | Ricardo Ospina Franco</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .container {
+    width: 100%;
+    max-width: 520px;
+    background: #1e293b;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(2, 132, 199, 0.2);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 16px;
+  }
+  h1 { font-size: 26px; margin-bottom: 10px; color: #fff; }
+  p.sub { font-size: 15px; color: #cbd5e1; line-height: 1.5; margin-bottom: 24px; }
+  .links { display: flex; flex-direction: column; gap: 12px; }
+  a.btn {
+    display: block;
+    text-decoration: none;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  a.btn:hover { transform: translateY(-2px); opacity: 0.95; }
+  .btn-primary { background: #0284c7; color: #fff; }
+  .btn-whatsapp { background: #16a34a; color: #fff; }
+  .btn-secondary { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; }
+  .services {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    text-align: left;
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
+  .services strong { color: #f8fafc; display: block; margin-bottom: 6px; font-size: 14px; }
+  .footer { margin-top: 20px; font-size: 12px; color: #94a3b8; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">CONSULTORÍA TI · MEDELLÍN &amp; REMOTO</div>
+    <h1>Infraestructura &amp; Sistemas</h1>
+    <p class="sub">Ricardo Ospina Franco — Servidores Windows/Linux, Active Directory, Backups Antiransomware y Automatización.</p>
+
+    <div class="links">
+      <a class="btn btn-primary" href="https://github.com/riospina/ad-autodiagnostico-powershell" target="_blank" rel="noopener">
+        🔍 Script Autodiagnóstico AD (100% Solo Lectura)
+      </a>
+      <a class="btn btn-primary" href="ejemplo_reporte_ad.html" target="_blank" rel="noopener">
+        📊 Ver Ejemplo de Informe HTML con KPIs
+      </a>
+      <a class="btn btn-whatsapp" href="https://wa.me/573183758111?text=Hola%20Ricardo,%20quiero%20solicitar%20asesor%C3%ADa%20de%20Infraestructura%20%26%20Sistemas" target="_blank" rel="noopener">
+        💬 Solicitar Asesoría por WhatsApp
+      </a>
+      <a class="btn btn-secondary" href="https://www.facebook.com/CyberSupportcol" target="_blank" rel="noopener">
+        📘 Página de Facebook (Infraestructura &amp; Sistemas)
+      </a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/ricardo-ospina-f" target="_blank" rel="noopener">
+        💼 Conectar en LinkedIn
+      </a>
+      <a class="btn btn-secondary" href="mailto:rof.ospina+SistemasTI@gmail.com">
+        ✉️ rof.ospina+SistemasTI@gmail.com
+      </a>
+    </div>
+
+    <div class="services">
+      <strong>Suite de Scripts PowerShell (Código Abierto):</strong>
+      • <a href="ad_autodiagnostico.ps1" style="color:#38bdf8;text-decoration:none;">ad_autodiagnostico.ps1</a> — Auditoría completa AD (4 bloques + HTML KPIs)<br>
+      • <a href="scripts/AD-Auditoria.ps1" style="color:#38bdf8;text-decoration:none;">AD-Auditoria.ps1</a> — Revisión rápida de Active Directory<br>
+      • <a href="scripts/AD-Limpieza-Inactivos.ps1" style="color:#38bdf8;text-decoration:none;">AD-Limpieza-Inactivos.ps1</a> — Detección de objetos inactivos<br>
+      • <a href="scripts/Hardening-CIS-W11.ps1" style="color:#38bdf8;text-decoration:none;">Hardening-CIS-W11.ps1</a> — Endurecimiento CIS Windows 11<br>
+      • <a href="scripts/BitLocker-Gestion.ps1" style="color:#38bdf8;text-decoration:none;">BitLocker-Gestion.ps1</a> — Gestión y estado de cifrado BitLocker<br>
+      • <a href="scripts/Diagnostico-Sistema.ps1" style="color:#38bdf8;text-decoration:none;">Diagnostico-Sistema.ps1</a> — Diagnóstico general del sistema<br>
+      • <a href="scripts/Instalador-Apps.ps1" style="color:#38bdf8;text-decoration:none;">Instalador-Apps.ps1</a> — Instalador express con Winget
+    </div>
+
+    <div class="services">
+      <strong>Servicios para Pymes y Empresas:</strong>
+      • Auditoría rápida de Active Directory y políticas (GPO).<br>
+      • Instalación, configuración y solución de errores en AD.<br>
+      • Blindaje de backups y virtualización (Veeam / Proxmox).<br>
+      • Bolsas de horas de soporte N3 y automatización (PowerShell / Python).
+    </div>
+
+    <div class="footer">
+      Código abierto verificable en VirusTotal · Atención remota y presencial programada.
+    </div>
+  </div>
+</body>
+</html>
