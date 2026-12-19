@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Autodiagnóstico Active Directory - empresa.local</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 32px; color: #1f2937; background: #f1f5f9; }
+  .header {
+    background: #ffffff; color: #0f172a; border-radius: 12px; padding: 24px 28px;
+    margin-bottom: 20px; border-left: 6px solid #0284c7; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .header h1 { margin: 0 0 6px 0; font-size: 24px; color: #0f172a; }
+  .header p { margin: 0; color: #475569; font-size: 13px; }
+  .header-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .meta-pill { background: #f1f5f9; color: #334155; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; border: 1px solid #e2e8f0; }
+  .meta-pill.safe { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .kpi { background: #ffffff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border-top: 4px solid #0284c7; }
+  .kpi.crit { background: #fef2f2; border-top-color: #dc2626; }
+  .kpi.crit .kpi-value { color: #991b1b; }
+  .kpi.ok { background: #f0fdf4; border-top-color: #16a34a; }
+  .kpi.ok .kpi-value { color: #166534; }
+  .kpi-label { font-size: 12px; text-transform: uppercase; color: #334155; font-weight: 700; }
+  .kpi-value { font-size: 28px; font-weight: 800; margin-top: 6px; color: #0f172a; }
+  .card { background: #fff; border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card h2 { margin-top: 0; font-size: 18px; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+  th { background: #f8fafc; color: #475569; }
+  .badge { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; color: #fff; display: inline-block; position: relative; cursor: help; }
+  .badge[data-tip]:hover::after {
+    content: attr(data-tip); position: absolute; bottom: 130%; right: 0; width: 290px;
+    background: #0f172a; color: #f8fafc; padding: 10px 12px; border-radius: 8px;
+    font-size: 12px; font-weight: 400; line-height: 1.4; z-index: 20;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25); white-space: normal;
+  }
+  .ok { background: #16a34a; }
+  .warn { background: #d97706; }
+  .crit { background: #dc2626; }
+  .footer { font-size: 12px; color: #64748b; text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Autodiagnóstico Rápido de Active Directory</h1>
+      <p>Informe ejecutivo de seguridad, arquitectura, políticas de grupo y privilegios.</p>
+    </div>
+    <div class="header-meta">
+      <span class="meta-pill">Dominio: empresa.local</span>
+      <span class="meta-pill">Fecha: 2026-12-18 16:32</span>
+      <span class="meta-pill safe">Modo: 100% Solo Lectura</span>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Cuentas Activas</div><div class="kpi-value">84</div></div>
+    <div class="kpi crit"><div class="kpi-label">Alertas Críticas</div><div class="kpi-value">3</div></div>
+    <div class="kpi ok"><div class="kpi-label">Controladores (DCs)</div><div class="kpi-value">2 (2 GC)</div></div>
+    <div class="kpi"><div class="kpi-label">GPOs Totales</div><div class="kpi-value">18</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Bloque 1: Seguridad e Identidad</h2>
+    <table>
+      <tr><th>Indicador</th><th>Resultado</th><th>Estado</th></tr>
+      <tr><td>Cuentas habilitadas inactivas (&gt; 90 días)</td><td>12 cuentas</td><td><span class="badge crit" data-tip="Riesgo: cuentas de ex-empleados o sin uso que pueden ser comprometidas. Acción: deshabilitarlas y moverlas a una OU de retiro.">CRÍTICO</span></td></tr>
+      <tr><td>Cuentas con contraseña que nunca expira</td><td>7 cuentas</td><td><span class="badge warn" data-tip="Riesgo: si la clave se filtra, nunca caduca. Acción: activar vencimiento o usar cuentas gMSA para servicios.">MEDIO</span></td></tr>
+      <tr><td>Cuentas que no requieren contraseña</td><td>0 cuentas</td><td><span class="badge ok" data-tip="Cumple: todas las cuentas exigen contraseña al iniciar sesión.">OK</span></td></tr>
+      <tr><td>Miembros en Domain Admins</td><td>6 cuentas</td><td><span class="badge crit" data-tip="Riesgo: demasiadas cuentas con control total del dominio. Acción: reducir a 2-3 cuentas dedicadas y usar delegación.">CRÍTICO</span></td></tr>
+      <tr><td>Protocolo SMBv1</td><td>Habilitado</td><td><span class="badge crit" data-tip="Riesgo: vector principal de ransomware como WannaCry. Acción: deshabilitar SMBv1 por GPO en servidores y equipos.">HABILITADO (RIESGO)</span></td></tr>
+      <tr><td>Configuración NTLM (LmCompatibilityLevel)</td><td>Nivel 3 (Permite NTLMv1/LM)</td><td><span class="badge warn" data-tip="Riesgo: NTLMv1 es vulnerable a descifrado rápido. Acción: subir a Nivel 5 (Solo NTLMv2) por GPO.">MEJORABLE</span></td></tr>
+      <tr><td>Auditoría de Eventos (Logon / Account Logon)</td><td>Activa (Éxito y Error)</td><td><span class="badge ok" data-tip="Cumple: registra inicios de sesión exitosos y fallidos para trazabilidad ante incidentes.">OK</span></td></tr>
+      <tr><td>Auditoría Avanzada (DS Changes / Sec Group / Priv Use)</td><td>Faltan subcategorías</td><td><span class="badge warn" data-tip="Mejorable: sin auditoría avanzada, ataques como DCSync o cambios en AdminSDHolder pasan desapercibidos. Acción: activar las 8 subcategorías con auditpol.">FALTAN SUBCATEGORÍAS</span></td></tr>
+      <tr><td>Kerberos RC4 Legacy (Cuentas / Equipos)</td><td>2 cuentas / 0 equipos</td><td><span class="badge crit" data-tip="Riesgo: RC4 es vulnerable a Kerberoasting y será rechazado en enforcement. Acción: migrar cuentas de servicio a AES256.">2 EN RC4</span></td></tr>
+      <tr><td>ACLs Riesgosas en Raíz del Dominio</td><td>0 detectadas</td><td><span class="badge ok" data-tip="Cumple: no hay permisos GenericAll o WriteDacl delegados fuera de grupos administrativos.">0 RIESGOS</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Bloque 2: Arquitectura y Salud del Dominio</h2>
+    <table>
+      <tr><th>Componente</th><th>Detalle / Estado</th></tr>
+      <tr><td>Nivel Funcional (Dominio / Bosque)</td><td>Windows2016Domain / Windows2016Forest</td></tr>
+      <tr><td>Roles FSMO</td><td>PDC: DC01 | RID: DC01 | Infra: DC01 | Schema: DC01 | Naming: DC01</td></tr>
+      <tr><td>Sites / Subredes</td><td>2 sites (Medellín, Bogotá) | 4 subredes</td></tr>
+      <tr><td>Servidores DHCP Autorizados</td><td>dc01.empresa.local, dc02.empresa.local</td></tr>
+      <tr><td>Entidades Certificadoras (AD CS)</td><td>Empresa-CA (ca01.empresa.local)</td></tr>
+      <tr><td>Replicación de Dominio &amp; SYSVOL (DFSR)</td><td><span class="badge ok" data-tip="Cumple: no se detectaron errores de replicación entre controladores de dominio.">SIN FALLOS</span> &nbsp; <span class="badge ok" data-tip="Cumple: SYSVOL replica con DFSR moderno y no con el antiguo FRS.">DFSR ACTIVO</span></td></tr>
+      <tr><td>Test DNS (Dominio / SRV LDAP)</td><td><span class="badge ok" data-tip="Cumple: el dominio resuelve correctamente y los registros SRV de LDAP responden.">OK</span></td></tr>
+      <tr><td>Fuente Horaria (NTP / w32tm) &amp; Papelera AD</td><td>pool.ntp.org &nbsp;|&nbsp; <span class="badge ok" data-tip="Cumple: permite restaurar usuarios u OUs borradas sin restaurar todo el servidor.">HABILITADA</span></td></tr>
+      <tr><td>Relaciones de Confianza (Trusts)</td><td>Ninguna</td></tr>
+      <tr><td>Computadoras Inactivas (&gt; 60 días) / Bloqueadas</td><td>5 equipos / 1 cuenta bloqueada</td></tr>
+      <tr><td>SPNs Duplicados</td><td><span class="badge ok" data-tip="Cumple: no existen SPNs duplicados que causen fallos de autenticación Kerberos.">0 DUPLICADOS</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Bloque 3: Políticas de Grupo (GPOs)</h2>
+    <table>
+      <tr><th>Métrica</th><th>Cantidad</th><th>Estado</th></tr>
+      <tr><td>GPOs Totales</td><td>18</td><td><span class="badge ok" data-tip="Cumple: cantidad manejable de políticas activas en el dominio.">OK</span></td></tr>
+      <tr><td>GPOs Vacías (sin configuración)</td><td>2</td><td><span class="badge warn" data-tip="Mejorable: hay GPOs sin reglas configuradas. Acción: eliminarlas para mantener el directorio limpio.">LIMPIAR</span></td></tr>
+      <tr><td>GPOs Huérfanas (sin vincular)</td><td>3</td><td><span class="badge warn" data-tip="Mejorable: tienen configuración pero no aplican a ninguna OU. Acción: validar si se requieren o archivarlas.">REVISAR</span></td></tr>
+      <tr><td>Scripts en GPO/SYSVOL con contraseñas</td><td>0</td><td><span class="badge ok" data-tip="Cumple: no se detectaron contraseñas en texto plano en scripts de SYSVOL.">0 DETECTADOS</span></td></tr>
+      <tr><td>Grupos Vacíos / Deshabilitados &gt; 6 meses</td><td>4 grupos / 9 cuentas</td><td><span class="badge warn" data-tip="Mejorable: los objetos inactivos aumentan la superficie de confusión. Acción: depurar grupos vacíos y cuentas retiradas.">LIMPIAR</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Bloque 4: Grupos con Privilegios Altos</h2>
+    <table>
+      <tr><th>Grupo Privilegiado</th><th>Cantidad</th><th>Miembros</th><th>Estado</th></tr>
+      <tr><td>Domain Admins</td><td>6</td><td>Administrator, soporte_ext, admin_bk, ...</td><td><span class="badge warn" data-tip="Más de 5 administradores de dominio aumenta la superficie de ataque. Acción: dejar solo cuentas administrativas dedicadas.">ELEVADO</span></td></tr>
+      <tr><td>Enterprise Admins</td><td>1</td><td>Administrator</td><td><span class="badge ok" data-tip="Cumple: solo la cuenta base requerida en el bosque.">OK</span></td></tr>
+      <tr><td>Schema Admins</td><td>0</td><td>—</td><td><span class="badge ok" data-tip="Cumple: 0 miembros permanentes (buena práctica; solo se asigna temporalmente al actualizar esquema).">OK</span></td></tr>
+      <tr><td>Account Operators</td><td>1</td><td>aux_sistemas</td><td><span class="badge crit" data-tip="Riesgo: puede modificar usuarios y escalar privilegios en el dominio. Acción: vaciar el grupo y delegar por OU.">REVISAR</span></td></tr>
+      <tr><td>DHCP Administrators</td><td>1</td><td>soporte_red</td><td><span class="badge crit" data-tip="Riesgo: si DHCP corre en el DC, permite ejecución como SYSTEM. Acción: restringir al mínimo necesario.">REVISAR</span></td></tr>
+      <tr><td>Grupos Anidados en Privilegiados</td><td>1</td><td>Domain Admins -&gt; Soporte_N3</td><td><span class="badge warn" data-tip="Mejorable: anidar grupos dentro de grupos privilegiados oculta quién hereda permisos de administrador. Acción: asignar usuarios directos.">REVISAR</span></td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    Generado por Ricardo Ospina Franco — Consultoría de Infraestructura TI, Servidores &amp; Automatización.
+  </div>
+</body>
+</html>
