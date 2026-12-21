@@ -179,6 +179,15 @@ $nestedPrivGroups = @(try {
 $rc4Accounts = @(try { Get-ADUser -Filter * -Properties KerberosEncryptionType | Where-Object { $_.KerberosEncryptionType -eq 4 } } catch { @() })
 $rc4Computers = @(try { Get-ADComputer -Filter * -Properties KerberosEncryptionType | Where-Object { $_.KerberosEncryptionType -eq 4 } } catch { @() })
 
+$adBackupStatus = try {
+    $bkOut = repadmin /showbackup 2>$null | Out-String
+    if ($bkOut -match "(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})") {
+        "<span class='badge ok'>Último: $($matches[1])</span>"
+    } else {
+        '<span class="badge warn">SIN FECHA DETECTADA</span>'
+    }
+} catch { "No consultable" }
+
 function Get-RiskBadge {
     param([int]$Count, [int]$WarnThreshold, [int]$CritThreshold)
     if ($Count -ge $CritThreshold) { return '<span class="badge crit">CRÍTICO</span>' }
@@ -272,6 +281,7 @@ $html = @"
       <tr><td>Auditoría Avanzada (DS Changes / Sec Group / Priv Use)</td><td>$advAuditMissing</td></tr>
       <tr><td>Grupos Anidados en Privilegiados</td><td>$(if ($nestedPrivGroups.Count -eq 0) { '<span class="badge ok">0 ANIDADOS</span>' } else { "<span class='badge warn'>$($nestedPrivGroups.Count) ($($nestedPrivGroups -join '; '))</span>" })</td></tr>
       <tr><td>Kerberos RC4 Legacy (Cuentas / Equipos)</td><td>$(if (($rc4Accounts.Count + $rc4Computers.Count) -eq 0) { '<span class="badge ok">0 EN RC4</span>' } else { "<span class='badge crit'>$($rc4Accounts.Count) cuentas / $($rc4Computers.Count) equipos</span>" })</td></tr>
+      <tr><td>Último Backup de AD (repadmin /showbackup)</td><td>$adBackupStatus</td></tr>
     </table>
   </div>
 
